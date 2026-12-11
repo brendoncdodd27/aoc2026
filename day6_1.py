@@ -57,9 +57,19 @@ def main():
     lines = read_lines(filename)
 
     graph = build_graph(lines)
+    min_eccentricity = len(graph)
+    center_nodes = []
 
     for node in graph:
-        print(f"{node} {calculate_eccentricity(graph, node)}")
+        eccentricity = calculate_eccentricity(graph, node)
+        print(f"{node} {eccentricity}")
+        if eccentricity == min_eccentricity:
+            center_nodes.append(node)
+        if eccentricity < min_eccentricity:
+            center_nodes = [node]
+            min_eccentricity = eccentricity
+
+    print(f"Center Node(s): {center_nodes}\tEccentricity: {min_eccentricity}")
 
 if __name__ == "__main__":
     main()
