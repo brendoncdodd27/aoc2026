@@ -14,15 +14,52 @@ def read_lines(filename):
 
     return lines
 
+def build_graph(lines):
+    graph = {}
+
+    for line in lines:
+        node, adjacencies = line.split('-')
+        adjacencies = adjacencies.split(',')
+
+        if node not in graph.keys():
+            graph[node] = {}
+        for adjacency in adjacencies:
+            if adjacency not in graph.keys():
+                graph[adjacency] = {}
+            graph[adjacency][node] = 1
+            graph[node][adjacency] = 1
+
+    return graph
+
+def calculate_eccentricity(graph, start):
+    eccentricity = 0
+    stack = [(start, 0)]
+    seen = {}
+
+    while stack:
+        node, distance = stack.pop()
+        if node in seen:
+            if distance >= seen[node]:
+                continue
+        seen[node] = distance
+
+        for adjacency in graph[node]:
+            stack.append((adjacency, distance+1))
+
+    for node in seen:
+        if seen[node] > eccentricity:
+            eccentricity = seen[node]
+   
+    return eccentricity
 
 def main():
     filename = sys.argv[1] if len(sys.argv) > 1 else "input"
     lines = read_lines(filename)
 
-    # Your processing goes here
-    for line in lines:
-        print(line)
+    graph = build_graph(lines)
 
+    for node in graph:
+        print(f"{node} {calculate_eccentricity(graph, node)}")
 
 if __name__ == "__main__":
     main()
