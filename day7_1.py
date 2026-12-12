@@ -76,11 +76,7 @@ def find_location(instructions, requirements, target='SHOVEL'):
 
     return locations
 
-
-def main():
-    filename = sys.argv[1] if len(sys.argv) > 1 else "input7"
-    lines = read_lines(filename)
-
+def generate_instructions_and_requirements(lines):
     instructions = {}
     requirements = {}
     for line in lines:
@@ -88,8 +84,14 @@ def main():
         instruction.remove('is')
         instructions[instruction[0]] = instruction
         requirements[instruction[0]] = evaluate_requirements(instruction)
+    return (instructions, requirements)
 
-    locations = find_location(instructions, requirements)
+def main():
+    filename = sys.argv[1] if len(sys.argv) > 1 else "input7"
+    lines = read_lines(filename)
+
+    locations = find_location(*generate_instructions_and_requirements(lines))
+
     for location in locations:
         print(f"{location} {locations[location]}")
 
