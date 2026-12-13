@@ -58,13 +58,14 @@ def process_instruction(locations, instruction):
 
     raise ValueError(f"Invalid instruction. {instruction[0]} is {' '.joins(instruction[1:])} - Actual value - {instruction}")
 
-def find_location(instructions, requirements, target='SHOVEL'):
-    order_of_operations = []
+def find_location(instructions, requirements, target='SHOVEL', process_instruction=process_instruction):
+    order_of_operations = [ target ]
     stack = [ target ]
     while (stack):
         current = stack.pop()
         if current in order_of_operations:
             order_of_operations.remove(current)
+            print()
         order_of_operations.append(current)
         for requirement in requirements[current]:
             stack.append(requirement)
@@ -83,7 +84,8 @@ def generate_instructions_and_requirements(lines):
         instruction = line.split()
         instruction.remove('is')
         instructions[instruction[0]] = instruction
-        requirements[instruction[0]] = evaluate_requirements(instruction)
+        if instruction[0] not in requirements:
+            requirements[instruction[0]] = evaluate_requirements(instruction)
     return (instructions, requirements)
 
 def main():
