@@ -29,7 +29,6 @@ def shortest_cycle(text):
         else:
             print(''.join(block))
             return ''.join(block)
-    print(f"{''.join(block)} FAIL")
 
 def main():
     filename = sys.argv[1] if len(sys.argv) > 1 else "input"
@@ -39,7 +38,8 @@ def main():
     for line in lines:
         cycle = shortest_cycle(line)
         print()
-        total += len(cycle)
+        if cycle:
+            total += len(cycle)
 
     print(f"Total: {total}")
 
